@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7A2048" />
+  <title>Estudio de Cera Española y Pestañas | Mérida</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Inline Data-URI Manifest para soporte PWA en un solo archivo -->
+  <link rel="manifest" id="dynamic-manifest" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#7A2048',
+              dark: '#5C1636',
+              light: '#9E3361'
+            },
+            blush: {
+              DEFAULT: '#F9ECEF',
+              soft: '#FDF6F7',
+              border: '#ECCAD3'
+            },
+            cream: '#FFFAF5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFAF5;
+      color: #2D1B22;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Suavizado de transiciones */
+    .tab-panel {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Scrollbar limpio para el chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background-color: #ECCAD3;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 sm:pb-12">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-blush-border shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-burgundy text-white flex items-center justify-center font-serif font-bold text-lg shadow">
+          BS
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-burgundy text-base sm:text-lg leading-tight">Cera Española &amp; Pestañas</h1>
+          <p class="text-xs text-gray-500">Mérida, Yucatán • Belén &amp; Salem</p>
+        </div>
+      </div>
+
+      <!-- Navegación en escritorio -->
+      <nav class="hidden md:flex items-center gap-2">
+        <button data-tab="catalogo" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition bg-burgundy text-white">
+          Servicios
+        </button>
+        <button data-tab="reservar" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition text-burgundy hover:bg-blush">
+          Agendar Cita
+        </button>
+        <button data-tab="agenda" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition text-burgundy hover:bg-blush">
+          Agenda Diaria
+        </button>
+        <button data-tab="pwa" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition text-burgundy hover:bg-blush">
+          Info PWA / TS
+        </button>
+      </nav>
+
+      <!-- Botón rápido instalar PWA -->
+      <button id="install-pwa-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-burgundy text-burgundy hover:bg-blush transition">
+        <span>📲</span> Instalar App
+      </button>
+    </div>
+  </header>
+
+  <!-- Navegación inferior fija en móvil (estilo app nativa) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-blush-border flex justify-around py-2 px-1 shadow-lg">
+    <button data-tab="catalogo" class="mobile-nav-btn flex flex-col items-center text-xs font-semibold text-burgundy px-3 py-1 rounded-xl bg-blush">
+      <span class="text-lg">✨</span>
+      <span>Servicios</span>
+    </button>
+    <button data-tab="reservar" class="mobile-nav-btn flex flex-col items-center text-xs font-medium text-gray-500 px-3 py-1 rounded-xl">
+      <span class="text-lg">🗓️</span>
+      <span>Agendar</span>
+    </button>
+    <button data-tab="agenda" class="mobile-nav-btn flex flex-col items-center text-xs font-medium text-gray-500 px-3 py-1 rounded-xl">
+      <span class="text-lg">📋</span>
+      <span>Agenda</span>
+    </button>
+    <button data-tab="pwa" class="mobile-nav-btn flex flex-col items-center text-xs font-medium text-gray-500 px-3 py-1 rounded-xl">
+      <span class="text-lg">⚙️</span>
+      <span>PWA</span>
+    </button>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== SECCIÓN 1: CATÁLOGO DE SERVICIOS ==================== -->
+    <section id="tab-catalogo" class="tab-panel">
+      <!-- Banner de bienvenida -->
+      <div class="rounded-3xl bg-gradient-to-r from-burgundy to-burgundy-light text-white p-6 sm:p-8 mb-6 shadow-md relative overflow-hidden">
+        <div class="max-w-2xl relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-medium mb-3">
+            Atención privada en cabina • Mérida, Yucatán
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold mb-2">
+            Depilación con Cera Española y Extensiones de Pestañas
+          </h2>
+          <p class="text-sm sm:text-base text-white/90 mb-5">
+            Reserva tu cita en minutos con anticipo del 50%. Cuidamos tu piel y tu tiempo con 15 minutos de desinfección entre cada clienta.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('reservar')" class="px-5 py-2.5 rounded-full bg-white text-burgundy font-semibold text-sm shadow hover:bg-blush transition">
+              Reservar ahora
+            </button>
+            <button onclick="switchTab('agenda')" class="px-5 py-2.5 rounded-full bg-burgundy-dark/60 text-white border border-white/30 font-semibold text-sm hover:bg-burgundy-dark transition">
+              Ver Agenda (Belén &amp; Salem)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de servicios -->
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-burgundy">Catálogo de Servicios</h3>
+        <span class="text-xs sm:text-sm text-gray-500">Precios en MXN</span>
+      </div>
+
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Renderizado dinámicamente con JS -->
+      </div>
+
+      <!-- Bloque de especialistas -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-blush-border shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-blush text-burgundy font-bold flex items-center justify-center text-lg shrink-0">
+            B
+          </div>
+          <div>
+            <h4 class="font-bold text-burgundy">Belén — Especialista en Cera Española</h4>
+            <p class="text-sm text-gray-600 mt-1">Horario: Lunes a Domingo de 9:00 a.m. a 7:00 p.m.</p>
+            <p class="text-xs text-gray-500 mt-1">Técnica delicada para piel sensible. Incluye 15 min de limpieza entre citas.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-blush-border shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-blush text-burgundy font-bold flex items-center justify-center text-lg shrink-0">
+            S
+          </div>
+          <div>
+            <h4 class="font-bold text-burgundy">Salem — Extensiones de Pestañas Clásicas</h4>
+            <p class="text-sm text-gray-600 mt-1">Horario: Sábados y Domingos de 4:00 p.m. a 8:00 p.m.</p>
+            <p class="text-xs text-gray-500 mt-1">Aplicación limpia y duradera en fines de semana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: FORMULARIO DE RESERVA ==================== -->
+    <section id="tab-reservar" class="tab-panel hidden">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-blush-border shadow-sm p-5 sm:p-8">
+        <div class="mb-6">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Agenda tu Cita</h2>
+          <p class="text-sm text-gray-600 mt-1">
+            Selecciona tus servicios, especialista y horario. Se requiere <strong>anticipo del 50%</strong> para apartar tu espacio.
+          </p>
+        </div>
+
+        <form id="booking-form" class="space-y-6">
+          <!-- Datos de la clienta -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="client-name" class="block text-sm font-semibold text-gray-700 mb-1">Nombre completo *</label>
+              <input type="text" id="client-name" required placeholder="Ej. Mariana López"
+                class="w-full px-4 py-2.5 rounded-xl border border-blush-border bg-cream focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-sm" />
+            </div>
+            <div>
+              <label for="client-phone" class="block text-sm font-semibold text-gray-700 mb-1">Teléfono / WhatsApp *</label>
+              <input type="tel" id="client-phone" required placeholder="Ej. 999 123 4567"
+                class="w-full px-4 py-2.5 rounded-xl border border-blush-border bg-cream focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-sm" />
+            </div>
+          </div>
+
+          <!-- Selección múltiple de servicios -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Selecciona uno o más servicios *</label>
+            <div id="service-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Generado con JS -->
+            </div>
+          </div>
+
+          <!-- Especialista, fecha y hora -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="specialist-select" class="block text-sm font-semibold text-gray-700 mb-1">Especialista *</label>
+              <select id="specialist-select" required
+                class="w-full px-3 py-2.5 rounded-xl border border-blush-border bg-cream focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-sm">
+                <option value="Belén">Belén (Lun–Dom 9:00–19:00)</option>
+                <option value="Salem">Salem (Sáb–Dom 16:00–20:00)</option>
+              </select>
+            </div>
+            <div>
+              <label for="booking-date" class="block text-sm font-semibold text-gray-700 mb-1">Fecha *</label>
+              <input type="date" id="booking-date" required
+                class="w-full px-3 py-2.5 rounded-xl border border-blush-border bg-cream focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-sm" />
+            </div>
+            <div>
+              <label for="booking-time" class="block text-sm font-semibold text-gray-700 mb-1">Hora *</label>
+              <select id="booking-time" required
+                class="w-full px-3 py-2.5 rounded-xl border border-blush-border bg-cream focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-sm">
+                <!-- Generado dinámicamente según especialista y regla de 15 min de limpieza -->
+              </select>
+            </div>
+          </div>
+          <p id="schedule-hint" class="text-xs text-burgundy bg-blush px-3 py-2 rounded-xl">
+            ℹ️ Belén atiende lunes a domingo de 9:00 a 19:00. Se reservan 15 minutos de limpieza entre cada cita.
+          </p>
+
+          <!-- Resumen de cálculo -->
+          <div class="rounded-2xl bg-blush-soft border border-blush-border p-4 grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+            <div>
+              <p class="text-xs text-gray-500">Duración total</p>
+              <p id="summary-duration" class="text-lg font-bold text-burgundy">0 min</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Total servicios</p>
+              <p id="summary-total" class="text-lg font-bold text-burgundy">$0 MXN</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 border-t sm:border-t-0 sm:border-l border-blush-border pt-2 sm:pt-0">
+              <p class="text-xs text-gray-500">Anticipo 50% (hoy)</p>
+              <p id="summary-deposit" class="text-lg font-bold text-burgundy-dark">$0 MXN</p>
+            </div>
+          </div>
+
+          <!-- Método de pago del anticipo -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Método de pago para el anticipo (50%) *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-blush-border cursor-pointer hover:bg-blush-soft transition">
+                <input type="radio" name="payment-method" value="Transferencia bancaria" checked class="accent-burgundy w-4 h-4" />
+                <div>
+                  <p class="text-sm font-semibold text-gray-800">Transferencia bancaria</p>
+                  <p class="text-xs text-gray-500">Sin comisión • El resto se paga en cabina</p>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-blush-border cursor-pointer hover:bg-blush-soft transition">
+                <input type="radio" name="payment-method" value="Mercado Pago" class="accent-burgundy w-4 h-4" />
+                <div>
+                  <p class="text-sm font-semibold text-gray-800">Mercado Pago</p>
+                  <p class="text-xs text-gray-500">Tarjeta o saldo • El resto se paga en cabina</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Aviso de ubicación y políticas -->
+          <div class="rounded-2xl bg-cream border border-blush-border p-4 text-xs text-gray-600 space-y-1.5">
+            <p class="font-semibold text-burgundy">📍 Ubicación y Políticas importantes:</p>
+            <p>• Zona sur/poniente en Mérida, Yucatán. La <strong>dirección exacta se envía únicamente tras confirmar el pago del anticipo</strong>.</p>
+            <p>• WhatsApp del estudio: <strong>+52 999 000 0000</strong> (ficticio para prototipo).</p>
+            <p>• Cancelación gratis hasta <strong>12 horas antes</strong> de tu cita.</p>
+          </div>
+
+          <!-- Mensaje de validación -->
+          <div id="booking-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-burgundy text-white font-bold text-sm sm:text-base shadow-md hover:bg-burgundy-dark transition">
+            Confirmar Reserva y Agregar a Agenda
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: AGENDA DIARIA (BELÉN Y SALEM) ==================== -->
+    <section id="tab-agenda" class="tab-panel hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Agenda Diaria</h2>
+          <p class="text-xs sm:text-sm text-gray-600">Panel de control para Belén y Salem • Guardado automático en este dispositivo</p>
+        </div>
+        <button onclick="switchTab('reservar')" class="self-start sm:self-auto px-4 py-2 rounded-full bg-burgundy text-white text-xs sm:text-sm font-semibold hover:bg-burgundy-dark transition shadow-sm">
+          + Nueva Cita
+        </button>
+      </div>
+
+      <!-- Filtros -->
+      <div class="bg-white rounded-2xl border border-blush-border p-4 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3 shadow-sm">
+        <div>
+          <label for="agenda-date-filter" class="block text-xs font-semibold text-gray-500 mb-1">Filtrar por fecha</label>
+          <input type="date" id="agenda-date-filter"
+            class="w-full px-3 py-2 rounded-xl border border-blush-border bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40" />
+        </div>
+        <div>
+          <label for="agenda-specialist-filter" class="block text-xs font-semibold text-gray-500 mb-1">Especialista</label>
+          <select id="agenda-specialist-filter"
+            class="w-full px-3 py-2 rounded-xl border border-blush-border bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40">
+            <option value="Todas">Todas</option>
+            <option value="Belén">Belén</option>
+            <option value="Salem">Salem</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tarjetas de resumen KPI -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="bg-white rounded-2xl p-4 border border-blush-border shadow-sm">
+          <p class="text-2xl sm:text-3xl font-bold text-burgundy" id="kpi-total">0</p>
+          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Citas del día</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blush-border shadow-sm">
+          <p class="text-2xl sm:text-3xl font-bold text-emerald-600" id="kpi-completed">0</p>
+          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Completadas</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blush-border shadow-sm">
+          <p class="text-2xl sm:text-3xl font-bold text-amber-600" id="kpi-pending">0</p>
+          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Pendientes / Conf.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blush-border shadow-sm">
+          <p class="text-2xl sm:text-3xl font-bold text-burgundy-dark" id="kpi-deposits">$0</p>
+          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Anticipos del día (MXN)</p>
+        </div>
+      </div>
+
+      <!-- Lista de tarjetas de citas -->
+      <div id="appointments-list" class="space-y-3">
+        <!-- Renderizado con JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 4: INFO TÉCNICA PWA & TYPESCRIPT ==================== -->
+    <section id="tab-pwa" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl border border-blush-border p-5 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-burgundy">Soporte PWA y Archivos para VS Code</h2>
+          <p class="text-sm text-gray-600 mt-1">
+            Esta aplicación ya registra un <code class="bg-blush px-1.5 py-0.5 rounded text-burgundy">manifest.json</code> en línea y un <strong>Service Worker</strong> si se abre desde un servidor HTTPS/localhost. Si deseas separarla en archivos dentro de VS Code, aquí tienes el código listo para copiar.
+          </p>
+        </div>
+
+        <!-- Bloque manifest.json -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-sm text-burgundy">1. manifest.json</h3>
+            <button onclick="copyCode('code-manifest')" class="text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-semibold hover:bg-burgundy hover:text-white transition">Copiar</button>
+          </div>
+          <pre id="code-manifest" class="bg-gray-900 text-gray-100 text-xs p-4 rounded-2xl overflow-x-auto">{
+  "name": "Cera Española y Pestañas Mérida",
+  "short_name": "Belén &amp; Salem",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFAF5",
+  "theme_color": "#7A2048",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/7A2048/FFFFFF?text=BS",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://placehold.co/512x512/7A2048/FFFFFF?text=BS",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}</pre>
+        </div>
+
+        <!-- Bloque sw.js -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-sm text-burgundy">2. sw.js (Service Worker)</h3>
+            <button onclick="copyCode('code-sw')" class="text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-semibold hover:bg-burgundy hover:text-white transition">Copiar</button>
+          </div>
+          <pre id="code-sw" class="bg-gray-900 text-gray-100 text-xs p-4 rounded-2xl overflow-x-auto">const CACHE_NAME = 'belen-salem-pwa-v1';
+const URLS_TO_CACHE = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(URLS_TO_CACHE))
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((response) => response || fetch(event.request))
+  );
+});</pre>
+        </div>
+
+        <!-- Muestra en TypeScript -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-sm text-burgundy">3. Muestra de tipos en TypeScript (reserva.ts)</h3>
+            <button onclick="copyCode('code-ts')" class="text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-semibold hover:bg-burgundy hover:text-white transition">Copiar</button>
+          </div>
+          <pre id="code-ts" class="bg-gray-900 text-gray-100 text-xs p-4 rounded-2xl overflow-x-auto">export type Specialist = 'Belén' | 'Salem';
+export type AppointmentStatus = 'Pendiente' | 'Confirmada' | 'Completada';
+
+export interface ServiceItem {
+  id: string;
+  name: string;
+  priceMxn: number;
+  durationMin: number;
+}
+
+export interface Appointment {
+  id: string;
+  clientName: string;
+  phone: string;
+  services: string[];
+  totalMxn: number;
+  depositMxn: number;
+  durationMin: number;
+  specialist: Specialist;
+  date: string; // YYYY-MM-DD
+  time: string; // HH:mm
+  status: AppointmentStatus;
+  paymentMethod: 'Transferencia bancaria' | 'Mercado Pago';
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notificación Toast (reemplaza alert()) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-burgundy text-white text-sm font-semibold shadow-lg transition"></div>
+
+  <!-- Widget de Chatbot Flotante -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 z-40 flex flex-col items-end">
+    <!-- Ventana del chat -->
+    <div id="chat-window" class="hidden w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-blush-border overflow-hidden mb-3 flex flex-col max-h-[70vh]">
+      <div class="bg-burgundy text-white px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-sm">Asistente Belén &amp; Salem</p>
+          <p class="text-[11px] text-white/80">Respuestas rápidas • Mérida</p>
+        </div>
+        <button id="close-chat-btn" class="text-white/80 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div id="chat-messages" class="chat-scroll p-4 space-y-3 overflow-y-auto flex-1 bg-cream text-sm">
+        <div class="bg-white border border-blush-border rounded-2xl rounded-tl-none p-3 shadow-sm text-gray-700">
+          ¡Hola! 👋 Soy tu asistente virtual. Elige una pregunta rápida para ayudarte:
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-blush-border">
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          <button class="quick-reply px-2.5 py-1 rounded-full text-xs font-medium bg-blush text-burgundy hover:bg-burgundy hover:text-white transition" data-topic="precios">Precios</button>
+          <button class="quick-reply px-2.5 py-1 rounded-full text-xs font-medium bg-blush text-burgundy hover:bg-burgundy hover:text-white transition" data-topic="preparacion">Preparación</button>
+          <button class="quick-reply px-2.5 py-1 rounded-full text-xs font-medium bg-blush text-burgundy hover:bg-burgundy hover:text-white transition" data-topic="dolor">Dolor</button>
+          <button class="quick-reply px-2.5 py-1 rounded-full text-xs font-medium bg-blush text-burgundy hover:bg-burgundy hover:text-white transition" data-topic="ubicacion">Ubicación</button>
+          <button class="quick-reply px-2.5 py-1 rounded-full text-xs font-medium bg-blush text-burgundy hover:bg-burgundy hover:text-white transition" data-topic="disponibilidad">Disponibilidad</button>
+        </div>
+        <button onclick="switchTab('reservar'); toggleChat(false);" class="w-full py-2 rounded-full bg-burgundy text-white text-xs font-bold hover:bg-burgundy-dark transition">
+          Ir al formulario de reserva →
+        </button>
+      </div>
+    </div>
+
+    <!-- Botón flotante -->
+    <button id="open-chat-btn" class="w-14 h-14 rounded-full bg-burgundy text-white shadow-xl flex items-center justify-center text-2xl hover:bg-burgundy-dark hover:scale-105 transition">
+      💬
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS BASE DEL NEGOCIO
+    // =========================================================================
+    const SERVICES = [
+      { id: 'bigote', name: 'Bigote', price: 120, duration: 15, desc: 'Cera española suave ideal para rostro.' },
+      { id: 'axilas', name: 'Axilas', price: 200, duration: 20, desc: 'Retiro rápido y delicado desde la raíz.' },
+      { id: 'bikini', name: 'Bikini', price: 280, duration: 30, desc: 'Perfilado clásico con cera de baja temperatura.' },
+      { id: 'brasileno', name: 'Brasileño', price: 420, duration: 45, desc: 'Depilación completa con máxima higiene.' },
+      { id: 'abdomen', name: 'Abdomen/Pecho', price: 450, duration: 45, desc: 'Piel lisa y libre de irritación.' },
+      { id: 'pestanas', name: 'Extensiones de pestañas clásicas', price: 650, duration: 90, desc: 'Efecto natural pelo a pelo.' }
+    ];
+
+    const STORAGE_KEY = 'belen_salem_appointments_v1';
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_APPOINTMENTS = [
+      {
+        id: 'seed-1',
+        clientName: 'Joha',
+        phone: '999 111 2233',
+        services: ['Bikini', 'Bigote'],
+        totalMxn: 400,
+        depositMxn: 200,
+        durationMin: 45,
+        specialist: 'Belén',
+        date: getTodayISO(),
+        time: '10:30',
+        status: 'Pendiente',
+        paymentMethod: 'Transferencia bancaria'
+      },
+      {
+        id: 'seed-2',
+        clientName: 'Alexander',
+        phone: '999 222 3344',
+        services: ['Axilas', 'Abdomen/Pecho'],
+        totalMxn: 650,
+        depositMxn: 325,
+        durationMin: 65,
+        specialist: 'Belén',
+        date: getTodayISO(),
+        time: '12:00',
+        status: 'Confirmada',
+        paymentMethod: 'Mercado Pago'
+      },
+      {
+        id: 'seed-3',
+        clientName: 'Serguei',
+        phone: '999 333 4455',
+        services: ['Brasileño'],
+        totalMxn: 420,
+        depositMxn: 210,
+        durationMin: 45,
+        specialist: 'Belén',
+        date: getTodayISO(),
+        time: '14:00',
+        status: 'Completada',
+        paymentMethod: 'Transferencia bancaria'
+      }
+    ];
+
+    function loadAppointments() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_APPOINTMENTS));
+          return [...DEFAULT_APPOINTMENTS];
+        }
+        return JSON.parse(raw);
+      } catch (err) {
+        return [...DEFAULT_APPOINTMENTS];
+      }
+    }
+
+    function saveAppointments(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+    }
+
+    let appointments = loadAppointments();
+
+    // =========================================================================
+    // 2. UTILIDADES UI (TABS & TOAST)
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      // Botones escritorio
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-btn px-4 py-2 rounded-full text-sm font-semibold transition bg-burgundy text-white'
+          : 'nav-btn px-4 py-2 rounded-full text-sm font-semibold transition text-burgundy hover:bg-blush';
+      });
+
+      // Botones móvil
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'mobile-nav-btn flex flex-col items-center text-xs font-semibold text-burgundy px-3 py-1 rounded-xl bg-blush'
+          : 'mobile-nav-btn flex flex-col items-center text-xs font-medium text-gray-500 px-3 py-1 rounded-xl';
+      });
+
+      if (tabName === 'agenda') renderAgenda();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // 3. RENDERIZADO DE CATÁLOGO Y CHECKBOXES
+    // =========================================================================
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = SERVICES.map(s => `
+        <article class="bg-white rounded-2xl border border-blush-border p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h4 class="font-bold text-gray-900 text-base">${s.name}</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-blush text-burgundy text-xs font-semibold whitespace-nowrap">
+                ${s.duration} min
+              </span>
+            </div>
+            <p class="text-xs text-gray-500 mb-4">${s.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-blush-soft">
+            <div>
+              <span class="text-lg font-bold text-burgundy">$${s.price}</span>
+              <span class="text-xs text-gray-500"> MXN</span>
+            </div>
+            <button onclick="preselectService('${s.id}')" class="px-4 py-1.5 rounded-full bg-burgundy text-white text-xs font-semibold hover:bg-burgundy-dark transition">
+              Agendar
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      const cbContainer = document.getElementById('service-checkboxes');
+      cbContainer.innerHTML = SERVICES.map(s => `
+        <label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-blush-border bg-cream cursor-pointer hover:bg-blush-soft transition">
+          <div class="flex items-center gap-2.5">
+            <input type="checkbox" value="${s.id}" class="service-checkbox accent-burgundy w-4 h-4" />
+            <div>
+              <p class="text-sm font-semibold text-gray-800">${s.name}</p>
+              <p class="text-xs text-gray-500">${s.duration} min</p>
+            </div>
+          </div>
+          <span class="text-sm font-bold text-burgundy">$${s.price}</span>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('.service-checkbox').forEach(cb => {
+        cb.addEventListener('change', updateBookingSummary);
+      });
+    }
+
+    function preselectService(serviceId) {
+      switchTab('reservar');
+      document.querySelectorAll('.service-checkbox').forEach(cb => {
+        cb.checked = cb.value === serviceId;
+      });
+      if (serviceId === 'pestanas') {
+        document.getElementById('specialist-select').value = 'Salem';
+        updateAvailableTimes();
+      }
+      updateBookingSummary();
+    }
+
+    // =========================================================================
+    // 4. LÓGICA DE RESERVA Y HORARIOS ESTRICTOS (+15 MIN LIMPIEZA)
+    // =========================================================================
+    function updateBookingSummary() {
+      const checked = Array.from(document.querySelectorAll('.service-checkbox:checked')).map(cb => cb.value);
+      let total = 0;
+      let duration = 0;
+      checked.forEach(id => {
+        const s = SERVICES.find(item => item.id === id);
+        if (s) {
+          total += s.price;
+          duration += s.duration;
+        }
+      });
+      const deposit = Math.round(total * 0.5);
+      document.getElementById('summary-duration').textContent = `${duration} min`;
+      document.getElementById('summary-total').textContent = `$${total} MXN`;
+      document.getElementById('summary-deposit').textContent = `$${deposit} MXN`;
+    }
+
+    function isWeekend(dateStr) {
+      if (!dateStr) return false;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const day = new Date(y, m - 1, d).getDay(); // 0 = Dom, 6 = Sáb
+      return day === 0 || day === 6;
+    }
+
+    function formatTimeLabel(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      const suffix = h >= 12 ? 'p.m.' : 'a.m.';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+    }
+
+    function updateAvailableTimes() {
+      const specialist = document.getElementById('specialist-select').value;
+      const dateStr = document.getElementById('booking-date').value;
+      const timeSelect = document.getElementById('booking-time');
+      const hint = document.getElementById('schedule-hint');
+
+      timeSelect.innerHTML = '';
+
+      if (specialist === 'Salem') {
+        hint.textContent = 'ℹ️ Salem atiende únicamente sábados y domingos de 16:00 a 20:00 (con 15 min de limpieza entre citas).';
+        if (dateStr && !isWeekend(dateStr)) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'No disponible entre semana';
+          timeSelect.appendChild(opt);
+          return;
+        }
+        const slots = ['16:00', '16:45', '17:30', '18:15', '19:00'];
+        slots.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = formatTimeLabel(t);
+          timeSelect.appendChild(opt);
+        });
+      } else {
+        hint.textContent = 'ℹ️ Belén atiende lunes a domingo de 9:00 a 19:00. Se reservan 15 minutos de limpieza entre cada cita.';
+        const slots = [];
+        for (let mins = 9 * 60; mins <= 18 * 60; mins += 45) {
+          const h = String(Math.floor(mins / 60)).padStart(2, '0');
+          const m = String(mins % 60).padStart(2, '0');
+          slots.push(`${h}:${m}`);
+        }
+        slots.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = formatTimeLabel(t);
+          timeSelect.appendChild(opt);
+        });
+      }
+    }
+
+    document.getElementById('specialist-select').addEventListener('change', updateAvailableTimes);
+    document.getElementById('booking-date').addEventListener('change', updateAvailableTimes);
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('booking-error');
+      errBox.classList.add('hidden');
+
+      const clientName = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const specialist = document.getElementById('specialist-select').value;
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+      const selectedIds = Array.from(document.querySelectorAll('.service-checkbox:checked')).map(cb => cb.value);
+      if (selectedIds.length === 0) {
+        errBox.textContent = 'Por favor selecciona al menos un servicio.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (specialist === 'Salem' && !isWeekend(date)) {
+        errBox.textContent = 'Salem solo atiende sábados y domingos de 16:00 a 20:00. Elige una fecha de fin de semana o selecciona a Belén.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!time) {
+        errBox.textContent = 'Por favor selecciona un horario disponible.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const selectedServices = SERVICES.filter(s => selectedIds.includes(s.id));
+      const totalMxn = selectedServices.reduce((sum, s) => sum + s.price, 0);
+      const durationMin = selectedServices.reduce((sum, s) => sum + s.duration, 0);
+      const depositMxn = Math.round(totalMxn * 0.5);
+
+      const newAppointment = {
+        id: 'apt-' + Date.now(),
+        clientName,
+        phone,
+        services: selectedServices.map(s => s.name),
+        totalMxn,
+        depositMxn,
+        durationMin,
+        specialist,
+        date,
+        time,
+        status: 'Pendiente',
+        paymentMethod
+      };
+
+      appointments.push(newAppointment);
+      saveAppointments(appointments);
+
+      // Reset del formulario y salto a la Agenda
+      e.target.reset();
+      document.getElementById('booking-date').value = date;
+      document.getElementById('agenda-date-filter').value = date;
+      updateBookingSummary();
+      updateAvailableTimes();
+
+      showToast(`✅ Cita agregada para ${clientName}. Anticipo: $${depositMxn} MXN.`);
+      switchTab('agenda');
+    });
+
+    // =========================================================================
+    // 5. RENDERIZADO DE LA AGENDA DIARIA
+    // =========================================================================
+    function renderAgenda() {
+      const dateFilter = document.getElementById('agenda-date-filter').value;
+      const specFilter = document.getElementById('agenda-specialist-filter').value;
+
+      const filtered = appointments
+        .filter(a => (!dateFilter || a.date === dateFilter) && (specFilter === 'Todas' || a.specialist === specFilter))
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      const completedCount = filtered.filter(a => a.status === 'Completada').length;
+      const pendingCount = filtered.filter(a => a.status !== 'Completada').length;
+      const totalDeposits = filtered.reduce((sum, a) => sum + (a.depositMxn || 0), 0);
+
+      document.getElementById('kpi-total').textContent = filtered.length;
+      document.getElementById('kpi-completed').textContent = completedCount;
+      document.getElementById('kpi-pending').textContent = pendingCount;
+      document.getElementById('kpi-deposits').textContent = `$${totalDeposits}`;
+
+      const listEl = document.getElementById('appointments-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-blush-border p-8 text-center text-gray-500">
+            <p class="text-lg mb-1">Sin citas para esta fecha</p>
+            <p class="text-xs">Prueba cambiar el filtro o agenda una nueva cita.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(a => {
+        const badgeClass = a.status === 'Completada'
+          ? 'bg-emerald-100 text-emerald-700'
+          : a.status === 'Confirmada'
+            ? 'bg-blue-100 text-blue-700'
+            : 'bg-amber-100 text-amber-700';
+
+        return `
+          <article class="bg-white rounded-2xl border border-blush-border p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-burgundy text-base">${formatTimeLabel(a.time)}</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cream border border-blush-border text-gray-600">
+                  ${a.durationMin} min (+15 limpieza)
+                </span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${badgeClass}">
+                  ${a.status}
+                </span>
+              </div>
+              <h4 class="font-bold text-gray-900 text-base">${a.clientName}</h4>
+              <p class="text-sm text-gray-600">${a.services.join(', ')}</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-blush text-burgundy font-medium">👩 ${a.specialist}</span>
+                <span class="text-gray-500">${a.paymentMethod}</span>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 border-t sm:border-t-0 border-blush-soft pt-3 sm:pt-0">
+              <div class="text-left sm:text-right">
+                <p class="text-lg font-bold text-gray-900">$${a.totalMxn} <span class="text-xs font-normal text-gray-500">MXN</span></p>
+                <p class="text-xs text-burgundy font-medium">Anticipo: $${a.depositMxn}</p>
+              </div>
+              <div class="flex gap-2">
+                ${a.status === 'Pendiente' ? `
+                  <button onclick="updateStatus('${a.id}', 'Confirmada')" class="px-3 py-1.5 rounded-full bg-blush text-burgundy text-xs font-semibold hover:bg-burgundy hover:text-white transition">
+                    Confirmar
+                  </button>
+                ` : ''}
+                ${a.status !== 'Completada' ? `
+                  <button onclick="updateStatus('${a.id}', 'Completada')" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
+                    Completar
+                  </button>
+                ` : `
+                  <span class="text-xs text-emerald-600 font-semibold">✔ Lista</span>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStatus(id, newStatus) {
+      appointments = appointments.map(a => a.id === id ? { ...a, status: newStatus } : a);
+      saveAppointments(appointments);
+      renderAgenda();
+      showToast(`Estado actualizado a: ${newStatus}`);
+    }
+
+    document.getElementById('agenda-date-filter').addEventListener('change', renderAgenda);
+    document.getElementById('agenda-specialist-filter').addEventListener('change', renderAgenda);
+
+    // =========================================================================
+    // 6. CHATBOT FLOTANTE
+    // =========================================================================
+    const CHAT_REPLIES = {
+      precios: 'Precios en MXN:<br>• Bigote: $120 (15 min)<br>• Axilas: $200 (20 min)<br>• Bikini: $280 (30 min)<br>• Brasileño: $420 (45 min)<br>• Abdomen/Pecho: $450 (45 min)<br>• Extensiones de pestañas clásicas: $650 (90 min)',
+      preparacion: 'Para mejores resultados: acude con la <strong>piel limpia</strong> (sin cremas ni desodorante) y con el <strong>vello de al menos 0.5 cm</strong> de largo.',
+      dolor: 'Trabajamos con <strong>cera española</strong> de baja temperatura, por lo que la molestia es <strong>leve</strong> y el cuidado de tu piel es nuestra prioridad.',
+      ubicacion: 'Estamos en Mérida, Yucatán (<strong>zona sur/poniente</strong>). Por seguridad, la dirección exacta se envía únicamente tras confirmar el pago del anticipo del 50%. WhatsApp: +52 999 000 0000.',
+      disponibilidad: '• <strong>Belén:</strong> Lunes a domingo de 9:00 a.m. a 7:00 p.m.<br>• <strong>Salem:</strong> Sábados y domingos de 4:00 p.m. a 8:00 p.m.<br>Dejamos 15 min de limpieza entre citas.'
+    };
+
+    function toggleChat(forceState) {
+      const win = document.getElementById('chat-window');
+      if (typeof forceState === 'boolean') {
+        win.classList.toggle('hidden', !forceState);
+      } else {
+        win.classList.toggle('hidden');
+      }
+    }
+
+    document.getElementById('open-chat-btn').addEventListener('click', () => toggleChat());
+    document.getElementById('close-chat-btn').addEventListener('click', () => toggleChat(false));
+
+    document.querySelectorAll('.quick-reply').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const topic = btn.dataset.topic;
+        const container = document.getElementById('chat-messages');
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'bg-burgundy text-white rounded-2xl rounded-tr-none p-2.5 px-3.5 shadow-sm ml-auto w-fit max-w-[85%]';
+        userMsg.textContent = btn.textContent;
+        container.appendChild(userMsg);
+
+        const botMsg = document.createElement('div');
+        botMsg.className = 'bg-white border border-blush-border rounded-2xl rounded-tl-none p-3 shadow-sm text-gray-700 max-w-[92%]';
+        botMsg.innerHTML = CHAT_REPLIES[topic];
+        container.appendChild(botMsg);
+
+        container.scrollTop = container.scrollHeight;
+      });
+    });
+
+    // =========================================================================
+    // 7. COPIAR CÓDIGO (document.execCommand para compatibilidad iFrame)
+    // =========================================================================
+    function copyCode(elementId) {
+      const el = document.getElementById(elementId);
+      const textarea = document.createElement('textarea');
+      textarea.value = el.textContent;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Código copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 8. SOPORTE PWA (MANIFEST DINÁMICO + REGISTRO SERVICE WORKER EN LÍNEA)
+    // =========================================================================
+    function setupPWA() {
+      const manifestData = {
+        name: 'Cera Española y Pestañas Mérida',
+        short_name: 'Belén & Salem',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#FFFAF5',
+        theme_color: '#7A2048',
+        icons: [
+          { src: 'https://placehold.co/192x192/7A2048/FFFFFF?text=BS', sizes: '192x192', type: 'image/png' },
+          { src: 'https://placehold.co/512x512/7A2048/FFFFFF?text=BS', sizes: '512x512', type: 'image/png' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      document.getElementById('dynamic-manifest').setAttribute('href', manifestUrl);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'belen-salem-v1';
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+
+      let deferredPrompt;
+      const installBtn = document.getElementById('install-pwa-btn');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.remove('hidden');
+      });
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) {
+          showToast('Para instalar: abre el menú del navegador y toca "Agregar a pantalla principal"');
+          return;
+        }
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      });
+    }
+
+    // =========================================================================
+    // 9. INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = getTodayISO();
+      document.getElementById('booking-date').value = today;
+      document.getElementById('agenda-date-filter').value = today;
+
+      renderCatalog();
+      updateAvailableTimes();
+      renderAgenda();
+      setupPWA();
+    });
+  </script>
+</body>
+</html>
