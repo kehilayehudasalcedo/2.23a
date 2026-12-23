@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#7A2048" />
+  <meta name="theme-color" content="#7B0D1A" />
   <title>Estudio de Cera Española y Pestañas | Mérida</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,16 +20,16 @@
         extend: {
           colors: {
             burgundy: {
-              DEFAULT: '#7A2048',
-              dark: '#5C1636',
-              light: '#9E3361'
+              DEFAULT: '#9E1B32',
+              dark: '#5C0D16',
+              light: '#C6A15B'
             },
             blush: {
-              DEFAULT: '#F9ECEF',
-              soft: '#FDF6F7',
-              border: '#ECCAD3'
+              DEFAULT: '#F3E7C4',
+              soft: '#FFF9E8',
+              border: '#D7B96A'
             },
-            cream: '#FFFAF5'
+            cream: '#FFFDF7'
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -42,9 +42,37 @@
 
   <style>
     body {
-      background-color: #FFFAF5;
-      color: #2D1B22;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(215, 185, 106, 0.16), transparent 18%),
+        radial-gradient(circle at 85% 25%, rgba(255, 215, 126, 0.12), transparent 20%),
+        linear-gradient(135deg, #650817 0%, #9E1B32 48%, #780F20 100%);
+      color: #2A1A18;
       font-family: 'Inter', sans-serif;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -100px 0 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+      background-image:
+        radial-gradient(circle, #F4D675 0 1.5px, transparent 2px),
+        radial-gradient(circle, #C6A15B 0 1px, transparent 1.8px),
+        radial-gradient(circle, #FFF2A8 0 1px, transparent 2.2px);
+      background-size: 95px 95px, 145px 145px, 210px 210px;
+      background-position: 12px 0, 48px 30px, 84px 75px;
+      animation: goldChristmasRain 14s linear infinite;
+    }
+    body > * {
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes goldChristmasRain {
+      from { background-position: 12px -200px, 48px -290px, 84px -420px; }
+      to { background-position: 12px 700px, 48px 710px, 84px 780px; }
     }
     /* Suavizado de transiciones */
     .tab-panel {
@@ -59,7 +87,7 @@
       width: 5px;
     }
     .chat-scroll::-webkit-scrollbar-thumb {
-      background-color: #ECCAD3;
+      background-color: #D7B96A;
       border-radius: 9999px;
     }
   </style>
@@ -90,9 +118,6 @@
         <button data-tab="agenda" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition text-burgundy hover:bg-blush">
           Agenda Diaria
         </button>
-        <button data-tab="pwa" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition text-burgundy hover:bg-blush">
-          Info PWA / TS
-        </button>
       </nav>
 
       <!-- Botón rápido instalar PWA -->
@@ -116,10 +141,6 @@
       <span class="text-lg">📋</span>
       <span>Agenda</span>
     </button>
-    <button data-tab="pwa" class="mobile-nav-btn flex flex-col items-center text-xs font-medium text-gray-500 px-3 py-1 rounded-xl">
-      <span class="text-lg">⚙️</span>
-      <span>PWA</span>
-    </button>
   </nav>
 
   <!-- Contenedor principal -->
@@ -128,7 +149,7 @@
     <!-- ==================== SECCIÓN 1: CATÁLOGO DE SERVICIOS ==================== -->
     <section id="tab-catalogo" class="tab-panel">
       <!-- Banner de bienvenida -->
-      <div class="rounded-3xl bg-gradient-to-r from-burgundy to-burgundy-light text-white p-6 sm:p-8 mb-6 shadow-md relative overflow-hidden">
+      <div class="rounded-3xl bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-light text-white p-6 sm:p-8 mb-6 shadow-md relative overflow-hidden border border-blush-border">
         <div class="max-w-2xl relative z-10">
           <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-medium mb-3">
             Atención privada en cabina • Mérida, Yucatán
@@ -356,99 +377,6 @@
       </div>
     </section>
 
-    <!-- ==================== SECCIÓN 4: INFO TÉCNICA PWA & TYPESCRIPT ==================== -->
-    <section id="tab-pwa" class="tab-panel hidden">
-      <div class="bg-white rounded-3xl border border-blush-border p-5 sm:p-8 shadow-sm space-y-6">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-burgundy">Soporte PWA y Archivos para VS Code</h2>
-          <p class="text-sm text-gray-600 mt-1">
-            Esta aplicación ya registra un <code class="bg-blush px-1.5 py-0.5 rounded text-burgundy">manifest.json</code> en línea y un <strong>Service Worker</strong> si se abre desde un servidor HTTPS/localhost. Si deseas separarla en archivos dentro de VS Code, aquí tienes el código listo para copiar.
-          </p>
-        </div>
-
-        <!-- Bloque manifest.json -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-bold text-sm text-burgundy">1. manifest.json</h3>
-            <button onclick="copyCode('code-manifest')" class="text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-semibold hover:bg-burgundy hover:text-white transition">Copiar</button>
-          </div>
-          <pre id="code-manifest" class="bg-gray-900 text-gray-100 text-xs p-4 rounded-2xl overflow-x-auto">{
-  "name": "Cera Española y Pestañas Mérida",
-  "short_name": "Belén &amp; Salem",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#FFFAF5",
-  "theme_color": "#7A2048",
-  "icons": [
-    {
-      "src": "https://placehold.co/192x192/7A2048/FFFFFF?text=BS",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "https://placehold.co/512x512/7A2048/FFFFFF?text=BS",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
-}</pre>
-        </div>
-
-        <!-- Bloque sw.js -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-bold text-sm text-burgundy">2. sw.js (Service Worker)</h3>
-            <button onclick="copyCode('code-sw')" class="text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-semibold hover:bg-burgundy hover:text-white transition">Copiar</button>
-          </div>
-          <pre id="code-sw" class="bg-gray-900 text-gray-100 text-xs p-4 rounded-2xl overflow-x-auto">const CACHE_NAME = 'belen-salem-pwa-v1';
-const URLS_TO_CACHE = ['./', './index.html', './manifest.json'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(URLS_TO_CACHE))
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => response || fetch(event.request))
-  );
-});</pre>
-        </div>
-
-        <!-- Muestra en TypeScript -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-bold text-sm text-burgundy">3. Muestra de tipos en TypeScript (reserva.ts)</h3>
-            <button onclick="copyCode('code-ts')" class="text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-semibold hover:bg-burgundy hover:text-white transition">Copiar</button>
-          </div>
-          <pre id="code-ts" class="bg-gray-900 text-gray-100 text-xs p-4 rounded-2xl overflow-x-auto">export type Specialist = 'Belén' | 'Salem';
-export type AppointmentStatus = 'Pendiente' | 'Confirmada' | 'Completada';
-
-export interface ServiceItem {
-  id: string;
-  name: string;
-  priceMxn: number;
-  durationMin: number;
-}
-
-export interface Appointment {
-  id: string;
-  clientName: string;
-  phone: string;
-  services: string[];
-  totalMxn: number;
-  depositMxn: number;
-  durationMin: number;
-  specialist: Specialist;
-  date: string; // YYYY-MM-DD
-  time: string; // HH:mm
-  status: AppointmentStatus;
-  paymentMethod: 'Transferencia bancaria' | 'Mercado Pago';
-}</pre>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Notificación Toast (reemplaza alert()) -->
@@ -988,11 +916,11 @@ export interface Appointment {
         short_name: 'Belén & Salem',
         start_url: '.',
         display: 'standalone',
-        background_color: '#FFFAF5',
-        theme_color: '#7A2048',
+        background_color: '#7B0D1A',
+        theme_color: '#7B0D1A',
         icons: [
-          { src: 'https://placehold.co/192x192/7A2048/FFFFFF?text=BS', sizes: '192x192', type: 'image/png' },
-          { src: 'https://placehold.co/512x512/7A2048/FFFFFF?text=BS', sizes: '512x512', type: 'image/png' }
+          { src: 'https://placehold.co/192x192/9E1B32/D7B96A?text=BS', sizes: '192x192', type: 'image/png' },
+          { src: 'https://placehold.co/512x512/9E1B32/D7B96A?text=BS', sizes: '512x512', type: 'image/png' }
         ]
       };
       const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
