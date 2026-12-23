@@ -152,14 +152,14 @@
       <div class="rounded-3xl bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-light text-white p-6 sm:p-8 mb-6 shadow-md relative overflow-hidden border border-blush-border">
         <div class="max-w-2xl relative z-10">
           <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-medium mb-3">
-            Atención privada en cabina • Mérida, Yucatán
+            Atención privada • Tixcacal & Caucel, Mérida, Yucatán
           </span>
           <h2 class="font-serif text-2xl sm:text-4xl font-bold mb-2">
             Depilación con Cera Española y Extensiones de Pestañas
           </h2>
           <p class="text-sm sm:text-base text-white/90 mb-5">
-            Reserva tu cita en minutos con anticipo del 50%. Cuidamos tu piel y tu tiempo con 15 minutos de desinfección entre cada clienta.
-          </p>
+            Reserva tu cita en minutos </br> Cuidamos tu piel y tu tiempo con 15 minutos de desinfección entre cada clienta.
+          </p> <!--dudas belen: con anticipo del 50%.-->
           <div class="flex flex-wrap gap-3">
             <button onclick="switchTab('reservar')" class="px-5 py-2.5 rounded-full bg-white text-burgundy font-semibold text-sm shadow hover:bg-blush transition">
               Reservar ahora
@@ -290,14 +290,14 @@
                 <input type="radio" name="payment-method" value="Transferencia bancaria" checked class="accent-burgundy w-4 h-4" />
                 <div>
                   <p class="text-sm font-semibold text-gray-800">Transferencia bancaria</p>
-                  <p class="text-xs text-gray-500">Sin comisión • El resto se paga en cabina</p>
+                  <p class="text-xs text-gray-500">Sin comisión • El resto se paga en el centro de depilación</p>
                 </div>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl border border-blush-border cursor-pointer hover:bg-blush-soft transition">
                 <input type="radio" name="payment-method" value="Mercado Pago" class="accent-burgundy w-4 h-4" />
                 <div>
                   <p class="text-sm font-semibold text-gray-800">Mercado Pago</p>
-                  <p class="text-xs text-gray-500">Tarjeta o saldo • El resto se paga en cabina</p>
+                  <p class="text-xs text-gray-500">Tarjeta o saldo • El resto se paga en el centro de depilación</p>
                 </div>
               </label>
             </div>
@@ -306,8 +306,10 @@
           <!-- Aviso de ubicación y políticas -->
           <div class="rounded-2xl bg-cream border border-blush-border p-4 text-xs text-gray-600 space-y-1.5">
             <p class="font-semibold text-burgundy">📍 Ubicación y Políticas importantes:</p>
-            <p>• Zona sur/poniente en Mérida, Yucatán. La <strong>dirección exacta se envía únicamente tras confirmar el pago del anticipo</strong>.</p>
-            <p>• WhatsApp del estudio: <strong>+52 999 000 0000</strong> (ficticio para prototipo).</p>
+            <p>• Calle 65 #539 entre 52 y 50E, Colonia Fraccionamiento Ciudad Caucel, 97314 Mérida, Yucatán.</p>
+            <p>• Referencias: esquina; casa blanca planta baja; sin barda y sin portón.</p>
+            <p>• <a href="https://maps.app.goo.gl/WXhJTuuSz4Kyrt6j9" target="_blank" rel="noopener noreferrer" class="font-semibold text-burgundy underline">Abrir ubicación en Google Maps</a>.</p>
+            <p>• WhatsApp del estudio: <strong>+52 1 999 993 2930</strong></p>
             <p>• Cancelación gratis hasta <strong>12 horas antes</strong> de tu cita.</p>
           </div>
 
@@ -446,7 +448,7 @@
     const DEFAULT_APPOINTMENTS = [
       {
         id: 'seed-1',
-        clientName: 'Joha',
+        clientName: 'Ignacio',
         phone: '999 111 2233',
         services: ['Bikini', 'Bigote'],
         totalMxn: 400,
@@ -474,7 +476,7 @@
       },
       {
         id: 'seed-3',
-        clientName: 'Serguei',
+        clientName: 'Marcos',
         phone: '999 333 4455',
         services: ['Brasileño'],
         totalMxn: 420,
@@ -495,7 +497,18 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_APPOINTMENTS));
           return [...DEFAULT_APPOINTMENTS];
         }
-        return JSON.parse(raw);
+        const stored = JSON.parse(raw);
+        const migrated = stored.map(appointment => {
+          if (appointment.id === 'seed-1' || appointment.clientName === 'Joha' || appointment.clientName === 'Juanito Perez') {
+            return { ...appointment, clientName: 'Ignacio' };
+          }
+          if (appointment.id === 'seed-3' || appointment.clientName === 'Serguei') {
+            return { ...appointment, clientName: 'Marcos' };
+          }
+          return appointment;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
       } catch (err) {
         return [...DEFAULT_APPOINTMENTS];
       }
@@ -854,7 +867,7 @@
       precios: 'Precios en MXN:<br>• Bigote: $120 (15 min)<br>• Axilas: $200 (20 min)<br>• Bikini: $280 (30 min)<br>• Brasileño: $420 (45 min)<br>• Abdomen/Pecho: $450 (45 min)<br>• Extensiones de pestañas clásicas: $650 (90 min)',
       preparacion: 'Para mejores resultados: acude con la <strong>piel limpia</strong> (sin cremas ni desodorante) y con el <strong>vello de al menos 0.5 cm</strong> de largo.',
       dolor: 'Trabajamos con <strong>cera española</strong> de baja temperatura, por lo que la molestia es <strong>leve</strong> y el cuidado de tu piel es nuestra prioridad.',
-      ubicacion: 'Estamos en Mérida, Yucatán (<strong>zona sur/poniente</strong>). Por seguridad, la dirección exacta se envía únicamente tras confirmar el pago del anticipo del 50%. WhatsApp: +52 999 000 0000.',
+      ubicacion: '<strong>Calle 65 #539 entre 52 y 50E</strong>, Colonia Fraccionamiento Ciudad Caucel, 97314 Mérida, Yucatán.<br>Referencias: esquina; casa blanca planta baja; sin barda y sin portón.<br><a href="https://maps.app.goo.gl/WXhJTuuSz4Kyrt6j9" target="_blank" rel="noopener noreferrer" class="font-semibold underline">Abrir en Google Maps</a><br>WhatsApp: +52 1 999 993 2930.',
       disponibilidad: '• <strong>Belén:</strong> Lunes a domingo de 9:00 a.m. a 7:00 p.m.<br>• <strong>Salem:</strong> Sábados y domingos de 4:00 p.m. a 8:00 p.m.<br>Dejamos 15 min de limpieza entre citas.'
     };
 
